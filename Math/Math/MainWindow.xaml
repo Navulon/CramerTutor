@@ -1,0 +1,663 @@
+﻿<Window x:Class="MathTutor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MathTutor"
+        mc:Ignorable="d"
+        Title="Math Tutor: Метод Крамера (AI Trainer)" Height="950" Width="1100"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid>
+        <!-- ГОЛОВНИЙ ЕКРАН ПРОГРАМИ -->
+        <Grid x:Name="MainAppContent" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхня панель -->
+            <Border Grid.Row="0" Background="White" BorderBrush="#DDD" BorderThickness="0,0,0,1" Padding="15,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Grid.Column="0">
+                        <TextBlock Text="Студент:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,5,0" Foreground="#555"/>
+                        <TextBlock x:Name="StudentNameDisplay" Text="Студент" VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold" Foreground="#1565C0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Grid.Column="2" Margin="0,0,20,0">
+                        <TextBlock Text="Рейтинг:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ProgressBar x:Name="ScoreProgress" Value="50" Maximum="100" Width="150" Height="20" Foreground="#4CAF50"/>
+                        <TextBlock x:Name="ScoreText" Text="50%" VerticalAlignment="Center" FontWeight="Bold" Margin="10,0,0,0" Width="40"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="3" Content="🚪 Завершити роботу" Click="FinishWork_Click" 
+                            Padding="15,5" Background="#D32F2F" Foreground="White" FontWeight="Bold" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Заголовок -->
+            <TextBlock Grid.Row="1" Text="Системи Лінійних Рівнянь (3x3)" 
+                       FontSize="24" FontWeight="Bold" 
+                       HorizontalAlignment="Center" Margin="0,15,0,15"
+                       Foreground="#333"/>
+
+            <!-- Вкладки -->
+            <TabControl Grid.Row="2" Margin="20,0,20,20">
+
+                <!-- Вкладка 1: ТРЕНАЖЕР -->
+                <TabItem Header="Тренажер 📝" FontSize="16">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="340"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- ЛІВА ЧАСТИНА: Умова -->
+                        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                            <Border Background="#E3F2FD" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                                <StackPanel>
+                                    <TextBlock Text="Крок 1: Завдання" FontWeight="Bold" Foreground="#1565C0" Margin="0,0,0,10"/>
+
+                                    <!-- Матриця -->
+                                    <Border BorderBrush="#90CAF9" BorderThickness="1" Padding="5" Background="White" CornerRadius="5">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="35"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="35"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="35"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="40"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Рядок 1 -->
+                                            <TextBox x:Name="A11" Grid.Row="0" Grid.Column="0" Margin="1" TextAlignment="Center" IsReadOnly="True"/>
+                                            <TextBlock Text="x" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"/>
+                                            <TextBox x:Name="A12" Grid.Row="0" Grid.Column="2" Margin="1" TextAlignment="Center" IsReadOnly="True"/>
+                                            <TextBlock Text="y" Grid.Row="0" Grid.Column="3" VerticalAlignment="Center"/>
+                                            <TextBox x:Name="A13" Grid.Row="0" Grid.Column="4" Margin="1" TextAlignment="Center" IsReadOnly="True"/>
+                                            <TextBlock Text="z =" Grid.Row="0" Grid.Column="5" VerticalAlignment="Center" Margin="2,0"/>
+                                            <TextBox x:Name="B1"  Grid.Row="0" Grid.Column="7" Margin="1" Background="#FFF8E1" TextAlignment="Center" IsReadOnly="True"/>
+                                            <!-- Рядок 2 -->
+                                            <TextBox x:Name="A21" Grid.Row="1" Grid.Column="0" Margin="1" TextAlignment="Center" IsReadOnly="True"/>
+                                            <TextBlock Text="x" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center"/>
+                                            <TextBox x:Name="A22" Grid.Row="1" Grid.Column="2" Margin="1" TextAlignment="Center" IsReadOnly="True"/>
+                                            <TextBlock Text="y" Grid.Row="1" Grid.Column="3" VerticalAlignment="Center"/>
+                                            <TextBox x:Name="A23" Grid.Row="1" Grid.Column="4" Margin="1" TextAlignment="Center" IsReadOnly="True"/>
+                                            <TextBlock Text="z =" Grid.Row="1" Grid.Column="5" VerticalAlignment="Center" Margin="2,0"/>
+                                            <TextBox x:Name="B2"  Grid.Row="1" Grid.Column="7" Margin="1" Background="#FFF8E1" TextAlignment="Center" IsReadOnly="True"/>
+                                            <!-- Рядок 3 -->
+                                            <TextBox x:Name="A31" Grid.Row="2" Grid.Column="0" Margin="1" TextAlignment="Center" IsReadOnly="True"/>
+                                            <TextBlock Text="x" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"/>
+                                            <TextBox x:Name="A32" Grid.Row="2" Grid.Column="2" Margin="1" TextAlignment="Center" IsReadOnly="True"/>
+                                            <TextBlock Text="y" Grid.Row="2" Grid.Column="3" VerticalAlignment="Center"/>
+                                            <TextBox x:Name="A33" Grid.Row="2" Grid.Column="4" Margin="1" TextAlignment="Center" IsReadOnly="True"/>
+                                            <TextBlock Text="z =" Grid.Row="2" Grid.Column="5" VerticalAlignment="Center" Margin="2,0"/>
+                                            <TextBox x:Name="B3"  Grid.Row="2" Grid.Column="7" Margin="1" Background="#FFF8E1" TextAlignment="Center" IsReadOnly="True"/>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Панель керування -->
+                                    <StackPanel Margin="0,15,0,0">
+                                        <CheckBox x:Name="ManualInputCheck" Content="Ввести умову вручну" Checked="ManualInput_Toggled" Unchecked="ManualInput_Toggled"/>
+                                        <Grid Margin="0,10,0,0">
+                                            <Button x:Name="GenerateBtn" Content="🎲 Нове завдання" Click="GenerateButton_Click" Padding="10,8" Background="#FF9800" Foreground="White" FontWeight="Bold"/>
+                                            <Button x:Name="StartManualBtn" Content="▶️ Затвердити систему" Click="StartManual_Click" Padding="10,8" Background="#2196F3" Foreground="White" FontWeight="Bold" Visibility="Collapsed"/>
+                                        </Grid>
+                                        <TextBlock x:Name="ManualModeWarning" Text="*У ручному режимі бали не нараховуються" FontSize="11" Foreground="#777" Margin="0,5,0,0" Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="Статус:" FontWeight="Bold" Margin="0,10,0,5"/>
+                            <ScrollViewer Height="120" VerticalScrollBarVisibility="Auto">
+                                <TextBlock x:Name="FeedbackText" Text="Згенеруйте завдання..." TextWrapping="Wrap" Foreground="#555" FontSize="14"/>
+                            </ScrollViewer>
+                            <Button x:Name="ShowSolutionBtn" Content="👁️ Здатися (Показати все)" Click="ShowSolutionButton_Click" Padding="10,5" Margin="0,10,0,0" Background="#9E9E9E" Foreground="White" Visibility="Collapsed"/>
+                        </StackPanel>
+
+                        <!-- Розділювач -->
+                        <Border Grid.Column="1" Width="1" Background="#DDD" Margin="0,0,20,0"/>
+
+                        <!-- ПРАВА ЧАСТИНА -->
+                        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="10,0,0,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                                    <TextBlock Text="Крок 2: Покрокове рішення" FontWeight="Bold" Foreground="#2E7D32" FontSize="16" VerticalAlignment="Center"/>
+                                    <CheckBox x:Name="HardModeCheck" Content="🔥 Складний режим" Margin="20,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Foreground="#D32F2F" Checked="HardMode_Toggled" Unchecked="HardMode_Toggled"/>
+                                </StackPanel>
+
+                                <GroupBox Header="Етап 1: Визначники" Padding="10" Margin="0,0,0,15" BorderBrush="#81C784">
+                                    <StackPanel>
+                                        <StackPanel x:Name="Panel_Delta" Margin="0,0,0,15">
+                                            <TextBlock Text="1. Знайдіть Головний визначник:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                            <Border x:Name="Grid_Delta" BorderBrush="#ccc" BorderThickness="1" HorizontalAlignment="Left" Margin="0,0,0,5" Visibility="Collapsed" Background="#FAFAFA">
+                                                <Grid Margin="3">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBox x:Name="D_11" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="D_12" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="D_13" Grid.Column="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="D_21" Grid.Row="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="D_22" Grid.Row="1" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="D_23" Grid.Row="1" Grid.Column="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="D_31" Grid.Row="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="D_32" Grid.Row="2" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="D_33" Grid.Row="2" Grid.Column="2" Width="30" Margin="1"/>
+                                                </Grid>
+                                            </Border>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Δ = " VerticalAlignment="Center"/>
+                                                <TextBox x:Name="UserDetMain" Width="70" Padding="3"/>
+                                                <TextBlock x:Name="Check_Delta" Text="✔️" Foreground="Green" Margin="5,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel x:Name="Panel_Dx" Margin="0,0,0,15" Visibility="Collapsed">
+                                            <TextBlock Text="2. Знайдіть Δx:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                            <Border x:Name="Grid_Dx" BorderBrush="#ccc" BorderThickness="1" HorizontalAlignment="Left" Margin="0,0,0,5" Visibility="Collapsed" Background="#FAFAFA">
+                                                <Grid Margin="3">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBox x:Name="Dx_11" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dx_12" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dx_13" Grid.Column="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dx_21" Grid.Row="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dx_22" Grid.Row="1" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dx_23" Grid.Row="1" Grid.Column="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dx_31" Grid.Row="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dx_32" Grid.Row="2" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dx_33" Grid.Row="2" Grid.Column="2" Width="30" Margin="1"/>
+                                                </Grid>
+                                            </Border>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Δx = " VerticalAlignment="Center"/>
+                                                <TextBox x:Name="UserDetX" Width="70" Padding="3"/>
+                                                <TextBlock x:Name="Check_Dx" Text="✔️" Foreground="Green" Margin="5,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel x:Name="Panel_Dy" Margin="0,0,0,15" Visibility="Collapsed">
+                                            <TextBlock Text="3. Знайдіть Δy:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                            <Border x:Name="Grid_Dy" BorderBrush="#ccc" BorderThickness="1" HorizontalAlignment="Left" Margin="0,0,0,5" Visibility="Collapsed" Background="#FAFAFA">
+                                                <Grid Margin="3">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBox x:Name="Dy_11" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dy_12" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dy_13" Grid.Column="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dy_21" Grid.Row="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dy_22" Grid.Row="1" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dy_23" Grid.Row="1" Grid.Column="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dy_31" Grid.Row="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dy_32" Grid.Row="2" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dy_33" Grid.Row="2" Grid.Column="2" Width="30" Margin="1"/>
+                                                </Grid>
+                                            </Border>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Δy = " VerticalAlignment="Center"/>
+                                                <TextBox x:Name="UserDetY" Width="70" Padding="3"/>
+                                                <TextBlock x:Name="Check_Dy" Text="✔️" Foreground="Green" Margin="5,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel x:Name="Panel_Dz" Margin="0,0,0,5" Visibility="Collapsed">
+                                            <TextBlock Text="4. Знайдіть Δz:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                            <Border x:Name="Grid_Dz" BorderBrush="#ccc" BorderThickness="1" HorizontalAlignment="Left" Margin="0,0,0,5" Visibility="Collapsed" Background="#FAFAFA">
+                                                <Grid Margin="3">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBox x:Name="Dz_11" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dz_12" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dz_13" Grid.Column="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dz_21" Grid.Row="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dz_22" Grid.Row="1" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dz_23" Grid.Row="1" Grid.Column="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dz_31" Grid.Row="2" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dz_32" Grid.Row="2" Grid.Column="1" Width="30" Margin="1"/>
+                                                    <TextBox x:Name="Dz_33" Grid.Row="2" Grid.Column="2" Width="30" Margin="1"/>
+                                                </Grid>
+                                            </Border>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Δz = " VerticalAlignment="Center"/>
+                                                <TextBox x:Name="UserDetZ" Width="70" Padding="3"/>
+                                                <TextBlock x:Name="Check_Dz" Text="✔️" Foreground="Green" Margin="5,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </GroupBox>
+
+                                <GroupBox x:Name="Group_Roots" Header="Етап 2: Корені" Padding="10" Margin="0,0,0,15" BorderBrush="#81C784" Visibility="Collapsed">
+                                    <StackPanel>
+                                        <StackPanel x:Name="Panel_X" Orientation="Horizontal" Margin="0,0,0,10" Visibility="Collapsed">
+                                            <TextBlock Text="5. x = Δx/Δ = " VerticalAlignment="Center"/>
+                                            <TextBox x:Name="UserX" Width="60" Margin="5,0,0,0"/>
+                                            <TextBlock x:Name="Check_X" Text="✔️" Foreground="Green" Margin="5,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </StackPanel>
+                                        <StackPanel x:Name="Panel_Y" Orientation="Horizontal" Margin="0,0,0,10" Visibility="Collapsed">
+                                            <TextBlock Text="6. y = Δy/Δ = " VerticalAlignment="Center"/>
+                                            <TextBox x:Name="UserY" Width="60" Margin="5,0,0,0"/>
+                                            <TextBlock x:Name="Check_Y" Text="✔️" Foreground="Green" Margin="5,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </StackPanel>
+                                        <StackPanel x:Name="Panel_Z" Orientation="Horizontal" Margin="0,0,0,0" Visibility="Collapsed">
+                                            <TextBlock Text="7. z = Δz/Δ = " VerticalAlignment="Center"/>
+                                            <TextBox x:Name="UserZ" Width="60" Margin="5,0,0,0"/>
+                                            <TextBlock x:Name="Check_Z" Text="✔️" Foreground="Green" Margin="5,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </GroupBox>
+
+                                <Button x:Name="CheckBtn" Content="✅ Перевірити поточний крок" Click="CheckAnswerButton_Click" Padding="10,10" Background="#4CAF50" Foreground="White" FontWeight="Bold" FontSize="14" Cursor="Hand"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </TabItem>
+
+                <!-- Вкладка 2: КАЛЬКУЛЯТОР -->
+                <TabItem Header="Калькулятор 🧮" FontSize="16">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                            <TextBlock Text="Введіть свою систему:" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <Border BorderBrush="#90CAF9" BorderThickness="1" Padding="5" Background="White" CornerRadius="5">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="35"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="35"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="35"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="40"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="S_A11" Grid.Row="0" Grid.Column="0" Margin="1"/>
+                                    <TextBlock Text="x" Grid.Row="0" Grid.Column="1"/>
+                                    <TextBox x:Name="S_A12" Grid.Row="0" Grid.Column="2" Margin="1"/>
+                                    <TextBlock Text="y" Grid.Row="0" Grid.Column="3"/>
+                                    <TextBox x:Name="S_A13" Grid.Row="0" Grid.Column="4" Margin="1"/>
+                                    <TextBlock Text="z =" Grid.Row="0" Grid.Column="5"/>
+                                    <TextBox x:Name="S_B1"  Grid.Row="0" Grid.Column="7" Margin="1" Background="#E1F5FE"/>
+                                    <TextBox x:Name="S_A21" Grid.Row="1" Grid.Column="0" Margin="1"/>
+                                    <TextBlock Text="x" Grid.Row="1" Grid.Column="1"/>
+                                    <TextBox x:Name="S_A22" Grid.Row="1" Grid.Column="2" Margin="1"/>
+                                    <TextBlock Text="y" Grid.Row="1" Grid.Column="3"/>
+                                    <TextBox x:Name="S_A23" Grid.Row="1" Grid.Column="4" Margin="1"/>
+                                    <TextBlock Text="z =" Grid.Row="1" Grid.Column="5"/>
+                                    <TextBox x:Name="S_B2"  Grid.Row="1" Grid.Column="7" Margin="1" Background="#E1F5FE"/>
+                                    <TextBox x:Name="S_A31" Grid.Row="2" Grid.Column="0" Margin="1"/>
+                                    <TextBlock Text="x" Grid.Row="2" Grid.Column="1"/>
+                                    <TextBox x:Name="S_A32" Grid.Row="2" Grid.Column="2" Margin="1"/>
+                                    <TextBlock Text="y" Grid.Row="2" Grid.Column="3"/>
+                                    <TextBox x:Name="S_A33" Grid.Row="2" Grid.Column="4" Margin="1"/>
+                                    <TextBlock Text="z =" Grid.Row="2" Grid.Column="5"/>
+                                    <TextBox x:Name="S_B3"  Grid.Row="2" Grid.Column="7" Margin="1" Background="#E1F5FE"/>
+                                </Grid>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                                <Button Content="🎲 Автозаповнення" Click="Solver_GenerateClick" Padding="10,5" Margin="0,0,10,0" Background="#FF9800" Foreground="White" FontWeight="Bold"/>
+                                <Button Content="🚀 Вирішити (Показати кроки)" Click="Solver_SolveClick" Padding="20,5" Background="#2196F3" Foreground="White" FontWeight="Bold"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="White" BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="10">
+                            <ScrollViewer>
+                                <TextBlock x:Name="SolverOutput" Text="Натисніть 'Автозаповнення' або введіть дані..." FontFamily="Consolas" TextWrapping="Wrap"/>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <!-- Вкладка 3: ТЕОРІЯ (Оновлено змінні) -->
+                <TabItem Header="Теорія 📚" FontSize="16">
+                    <ScrollViewer Margin="10">
+                        <StackPanel>
+                            <TextBlock Text="Метод Крамера: Повний курс" FontWeight="Bold" FontSize="24" Margin="0,0,0,20" Foreground="#2c3e50" HorizontalAlignment="Center"/>
+
+                            <GroupBox Header="1. Визначення та умови" BorderBrush="#3498db" BorderThickness="1" Padding="10" Margin="0,0,0,15">
+                                <StackPanel>
+                                    <TextBlock TextWrapping="Wrap" FontSize="14">
+                                        <Run FontWeight="Bold">Метод Крамера</Run> — це спосіб розв'язання квадратних СЛАР за допомогою визначників.
+                                        <LineBreak/><LineBreak/>
+                                        <Run FontWeight="Bold" TextDecorations="Underline">Умови застосування:</Run>
+                                        <LineBreak/>
+                                        1. Кількість рівнянь = кількості невідомих.
+                                        <LineBreak/>
+                                        2. Головний визначник <Run FontStyle="Italic">Δ ≠ 0</Run>.
+                                    </TextBlock>
+                                </StackPanel>
+                            </GroupBox>
+
+                            <GroupBox Header="2. Алгоритм розв'язання" BorderBrush="#27ae60" BorderThickness="1" Padding="10" Margin="0,0,0,15">
+                                <StackPanel>
+                                    <TextBlock Text="Система рівнянь:" Margin="0,0,0,5"/>
+                                    <Border Background="#f9f9f9" Padding="10" CornerRadius="5" Margin="0,0,0,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <!-- Row 1 -->
+                                            <TextBlock Text="a₁x" Grid.Row="0" Grid.Column="0"/>
+                                            <TextBlock Text=" + b₁y" Grid.Row="0" Grid.Column="1"/>
+                                            <TextBlock Text=" + c₁z" Grid.Row="0" Grid.Column="2"/>
+                                            <TextBlock Text=" = d₁" Grid.Row="0" Grid.Column="3" FontWeight="Bold" Foreground="#c0392b"/>
+                                            <!-- Row 2 -->
+                                            <TextBlock Text="a₂x" Grid.Row="1" Grid.Column="0"/>
+                                            <TextBlock Text=" + b₂y" Grid.Row="1" Grid.Column="1"/>
+                                            <TextBlock Text=" + c₂z" Grid.Row="1" Grid.Column="2"/>
+                                            <TextBlock Text=" = d₂" Grid.Row="1" Grid.Column="3" FontWeight="Bold" Foreground="#c0392b"/>
+                                            <!-- Row 3 -->
+                                            <TextBlock Text="a₃x" Grid.Row="2" Grid.Column="0"/>
+                                            <TextBlock Text=" + b₃y" Grid.Row="2" Grid.Column="1"/>
+                                            <TextBlock Text=" + c₃z" Grid.Row="2" Grid.Column="2"/>
+                                            <TextBlock Text=" = d₃" Grid.Row="2" Grid.Column="3" FontWeight="Bold" Foreground="#c0392b"/>
+                                        </Grid>
+                                    </Border>
+
+                                    <TextBlock Text="Крок 1. Головний Визначник (Δ)" FontWeight="Bold" Margin="0,10,0,5"/>
+
+                                    <!-- Matrix Delta -->
+                                    <Grid HorizontalAlignment="Left" Margin="20,5,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Δ = " VerticalAlignment="Center" FontSize="18" Margin="0,0,10,0"/>
+                                        <Border Grid.Column="1" BorderBrush="Black" BorderThickness="2,0,0,0" Margin="0,0,5,0" Grid.RowSpan="3"/>
+                                        <StackPanel Grid.Column="2" Margin="5,0">
+                                            <TextBlock Text="a₁"/>
+                                            <TextBlock Text="a₂"/>
+                                            <TextBlock Text="a₃"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="3" Margin="5,0">
+                                            <TextBlock Text="b₁"/>
+                                            <TextBlock Text="b₂"/>
+                                            <TextBlock Text="b₃"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="4" Margin="5,0">
+                                            <TextBlock Text="c₁"/>
+                                            <TextBlock Text="c₂"/>
+                                            <TextBlock Text="c₃"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="5" BorderBrush="Black" BorderThickness="0,0,2,0" Margin="5,0,0,0" Grid.RowSpan="3"/>
+                                    </Grid>
+
+                                    <TextBlock Text="Крок 2. Допоміжні Визначники" FontWeight="Bold" Margin="0,15,0,5"/>
+                                    <TextBlock TextWrapping="Wrap">Замінюємо стовпчик коефіцієнтів на стовпчик вільних членів (<Run Foreground="#c0392b" FontWeight="Bold">d</Run>).</TextBlock>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                        <!-- Dx -->
+                                        <StackPanel Margin="0,0,20,0">
+                                            <TextBlock Text="Δx:" FontWeight="Bold"/>
+                                            <Grid HorizontalAlignment="Left">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Grid.Column="0" BorderBrush="Black" BorderThickness="2,0,0,0" Margin="0,0,5,0"/>
+                                                <StackPanel Grid.Column="1" Margin="5,0">
+                                                    <TextBlock Text="d₁" Foreground="#c0392b"/>
+                                                    <TextBlock Text="d₂" Foreground="#c0392b"/>
+                                                    <TextBlock Text="d₃" Foreground="#c0392b"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2" Margin="5,0">
+                                                    <TextBlock Text="b₁"/>
+                                                    <TextBlock Text="b₂"/>
+                                                    <TextBlock Text="b₃"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="3" Margin="5,0">
+                                                    <TextBlock Text="c₁"/>
+                                                    <TextBlock Text="c₂"/>
+                                                    <TextBlock Text="c₃"/>
+                                                </StackPanel>
+                                                <Border Grid.Column="4" BorderBrush="Black" BorderThickness="0,0,2,0" Margin="5,0,0,0"/>
+                                            </Grid>
+                                        </StackPanel>
+
+                                        <!-- Dy -->
+                                        <StackPanel Margin="0,0,20,0">
+                                            <TextBlock Text="Δy:" FontWeight="Bold"/>
+                                            <Grid HorizontalAlignment="Left">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Grid.Column="0" BorderBrush="Black" BorderThickness="2,0,0,0" Margin="0,0,5,0"/>
+                                                <StackPanel Grid.Column="1" Margin="5,0">
+                                                    <TextBlock Text="a₁"/>
+                                                    <TextBlock Text="a₂"/>
+                                                    <TextBlock Text="a₃"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2" Margin="5,0">
+                                                    <TextBlock Text="d₁" Foreground="#c0392b"/>
+                                                    <TextBlock Text="d₂" Foreground="#c0392b"/>
+                                                    <TextBlock Text="d₃" Foreground="#c0392b"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="3" Margin="5,0">
+                                                    <TextBlock Text="c₁"/>
+                                                    <TextBlock Text="c₂"/>
+                                                    <TextBlock Text="c₃"/>
+                                                </StackPanel>
+                                                <Border Grid.Column="4" BorderBrush="Black" BorderThickness="0,0,2,0" Margin="5,0,0,0"/>
+                                            </Grid>
+                                        </StackPanel>
+
+                                        <!-- Dz -->
+                                        <StackPanel>
+                                            <TextBlock Text="Δz:" FontWeight="Bold"/>
+                                            <Grid HorizontalAlignment="Left">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Grid.Column="0" BorderBrush="Black" BorderThickness="2,0,0,0" Margin="0,0,5,0"/>
+                                                <StackPanel Grid.Column="1" Margin="5,0">
+                                                    <TextBlock Text="a₁"/>
+                                                    <TextBlock Text="a₂"/>
+                                                    <TextBlock Text="a₃"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2" Margin="5,0">
+                                                    <TextBlock Text="b₁"/>
+                                                    <TextBlock Text="b₂"/>
+                                                    <TextBlock Text="b₃"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="3" Margin="5,0">
+                                                    <TextBlock Text="d₁" Foreground="#c0392b"/>
+                                                    <TextBlock Text="d₂" Foreground="#c0392b"/>
+                                                    <TextBlock Text="d₃" Foreground="#c0392b"/>
+                                                </StackPanel>
+                                                <Border Grid.Column="4" BorderBrush="Black" BorderThickness="0,0,2,0" Margin="5,0,0,0"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </GroupBox>
+
+                            <!-- 3. Саррюс -->
+                            <GroupBox Header="3. Правило Саррюса (Трикутника)" BorderBrush="#8e44ad" BorderThickness="1" Padding="10" Margin="0,0,0,15">
+                                <StackPanel>
+                                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                        <Run FontWeight="Bold">Δ = (Плюс) — (Мінус)</Run>
+                                    </TextBlock>
+                                    <Border Background="#fff3e0" Padding="10" CornerRadius="5">
+                                        <StackPanel>
+                                            <TextBlock Text="Зі знаком (+):" FontWeight="Bold" Foreground="Green"/>
+                                            <TextBlock Text="a₁·b₂·c₃ (Головна)"/>
+                                            <TextBlock Text="b₁·c₂·a₃ (Трикутник 1)"/>
+                                            <TextBlock Text="c₁·a₂·b₃ (Трикутник 2)"/>
+                                            <Separator Margin="5"/>
+                                            <TextBlock Text="Зі знаком (-):" FontWeight="Bold" Foreground="Red"/>
+                                            <TextBlock Text="c₁·b₂·a₃ (Побічна)"/>
+                                            <TextBlock Text="b₁·a₂·c₃ (Трикутник 3)"/>
+                                            <TextBlock Text="a₁·c₂·b₃ (Трикутник 4)"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </GroupBox>
+
+                            <!-- 4. Приклад -->
+                            <GroupBox Header="4. Приклад" BorderBrush="#d35400" BorderThickness="1" Padding="10">
+                                <StackPanel>
+                                    <TextBlock Text="Система:" Margin="0,0,0,5"/>
+                                    <Border Background="#e8f8f5" Padding="10" HorizontalAlignment="Left" CornerRadius="5">
+                                        <TextBlock FontFamily="Consolas">
+                                             1x + 2y + 3z = 6<LineBreak/>
+                                             2x - 1y - 1z = 0<LineBreak/>
+                                             1x + 3y + 4z = 8
+                                        </TextBlock>
+                                    </Border>
+                                    <TextBlock Text="Розрахунок Δ:" FontWeight="Bold" Margin="0,10,0,0"/>
+                                    <TextBlock FontFamily="Consolas" TextWrapping="Wrap">
+                                        Δ = (1·(-1)·4 + 2·(-1)·1 + 3·2·3) - (3·(-1)·1 + 2·2·4 + 1·(-1)·3)<LineBreak/>
+                                        Δ = (-4 - 2 + 18) - (-3 + 16 - 3)<LineBreak/>
+                                        Δ = 12 - 10 = 2
+                                    </TextBlock>
+                                </StackPanel>
+                            </GroupBox>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+
+        </Grid>
+
+        <!-- ОВЕРЛЕЙ ВХОДУ -->
+        <Grid x:Name="LoginOverlay" Background="White" Visibility="Visible">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="300">
+                <TextBlock Text="Вхід в систему" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                <TextBlock Text="Прізвище та Ім'я:" Margin="0,0,0,5"/>
+                <TextBox x:Name="LoginNameBox" Padding="5" Margin="0,0,0,20" FontSize="14"/>
+                <Button Content="Почати роботу" Click="StartSession_Click" Padding="10" Background="#1565C0" Foreground="White" FontWeight="Bold" FontSize="16" Cursor="Hand"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ОВЕРЛЕЙ ЗАВЕРШЕННЯ -->
+        <Grid x:Name="FinishOverlay" Background="#EEFFFFFF" Visibility="Collapsed">
+            <Border Background="White" BorderBrush="#999" BorderThickness="1" CornerRadius="10" Width="400" Height="350">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.4"/>
+                </Border.Effect>
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Завершення роботи" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <StackPanel Grid.Row="1" Margin="0,20,0,0">
+                        <TextBlock Text="Ваш відгук:" Margin="0,0,0,5" FontWeight="SemiBold"/>
+                        <TextBox x:Name="FeedbackInput" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Height="150" Padding="5" BorderBrush="#CCC"/>
+                    </StackPanel>
+                    <Button Grid.Row="2" Content="Зберегти звіт та Вийти" Click="SaveLogAndExit_Click" Padding="10" Background="#2E7D32" Foreground="White" FontWeight="Bold" Margin="0,20,0,0" Cursor="Hand"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- СЕРТИФІКАТ -->
+        <Grid x:Name="CertificateOverlay" Background="#EEFFFFFF" Visibility="Collapsed">
+            <Viewbox>
+                <Border x:Name="CertificateBorder" Width="800" Height="600" Background="White" BorderBrush="#FFD700" BorderThickness="10" CornerRadius="20">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="🏆" FontSize="80" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                        <TextBlock Text="СЕРТИФІКАТ" FontSize="60" FontWeight="Bold" Foreground="#FFD700" HorizontalAlignment="Center" FontFamily="Times New Roman"/>
+                        <TextBlock Text="ПРО УСПІШНЕ ЗАВЕРШЕННЯ КУРСУ" FontSize="24" Foreground="#555" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+                        <TextBlock Text="Цим засвідчується, що" FontSize="20" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="CertNameText" Text="Ім'я Студента" FontSize="48" FontWeight="Bold" Foreground="#1565C0" HorizontalAlignment="Center" Margin="0,15,0,15" TextDecorations="Underline"/>
+                        <TextBlock Text="продемонстрував(ла) відмінні знання методу Крамера" FontSize="20" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="CertScoreText" Text="Рейтинг: 100%" FontSize="32" FontWeight="Bold" Foreground="#4CAF50" HorizontalAlignment="Center" Margin="0,30,0,0"/>
+                        <TextBlock x:Name="CertDateText" Text="Дата: 01.01.2023" FontSize="16" Foreground="#999" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+                        <Button Content="Закрити" Margin="0,40,0,0" Padding="20,10" Background="#2196F3" Foreground="White" Click="CloseCertificate_Click" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Viewbox>
+        </Grid>
+
+    </Grid>
+</Window>

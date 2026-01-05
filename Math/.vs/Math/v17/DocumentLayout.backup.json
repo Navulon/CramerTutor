@@ -1,0 +1,57 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\user\\source\\repos\\Math\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{39217026-D570-494C-908F-E852B69BB2F2}|Math\\Math.csproj|c:\\users\\user\\source\\repos\\math\\math\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39217026-D570-494C-908F-E852B69BB2F2}|Math\\Math.csproj|solutionrelative:math\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39217026-D570-494C-908F-E852B69BB2F2}|Math\\Math.csproj|c:\\users\\user\\source\\repos\\math\\math\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{39217026-D570-494C-908F-E852B69BB2F2}|Math\\Math.csproj|solutionrelative:math\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\Math\\Math\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Math\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\Math\\Math\\MainWindow.xaml",
+              "RelativeToolTip": "Math\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-01T14:55:24.183Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\Math\\Math\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Math\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\Math\\Math\\MainWindow.xaml.cs",
+              "RelativeToolTip": "Math\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAEQCAAAAAAAAAAAQwFUCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-01T14:55:19.06Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
